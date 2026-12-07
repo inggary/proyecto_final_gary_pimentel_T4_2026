@@ -1,7 +1,7 @@
 
 
 menu_pizza = {
-    'Vegetariano': [
+    'Vegetariano': [ 
         {
             'Producto': 'Pizza Margarita',
             'Precio': 450.00
