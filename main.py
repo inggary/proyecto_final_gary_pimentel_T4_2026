@@ -1,34 +1,19 @@
+import json
 
+menu_pizza = {}
 
-menu_pizza = {
-    'Vegetariano': [ 
-        {
-            'Producto': 'Pizza Margarita',
-            'Precio': 450.00
-        },
-        {
-            'Producto': 'Pizza 4 Quesos',
-            'Precio': 600.00
-        },
-        {
-            'Producto': 'Pizza Pimientos',
-            'Precio': 500.00
-        }
-    ],
-    'No Vegetariano': [
-        {
-            'Producto': 'Pizza Pepperoni',
-            'Precio': 550.00
-        },
-        {
-            'Producto': 'Pizza Napolitana',
-            'Precio': 650.00
-        }
-    ]
-}
+with open("menu.json", "r") as archivo:
+    menu_pizza = json.load(archivo)
 
 pedidos = []
 
+with open("pedidos.json", "r") as archivo:
+    pedidos = json.load(archivo)
+
+
+def guardar_pedido():
+    with open("pedidos.json", "w") as archivo:
+        json.dump(pedidos, archivo)
 
 
 def tomar_orden():
@@ -56,6 +41,7 @@ def tomar_orden():
             "cantidad": cantidad_pizza,
             "subtotal": cantidad_pizza*sabor_pizza['Precio']
         })
+    guardar_pedido()
 
 
 
